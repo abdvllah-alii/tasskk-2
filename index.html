@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محلل درجات الطلاب المتعثرين</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true">⊞</span>
+      <span class="brand-name">لجنة الرأفة</span>
+    </div>
+
+    <div class="topbar-center">
+      <span class="topbar-label">لوحة التحليل</span>
+      <span class="topbar-sep" aria-hidden="true">|</span>
+      <span class="topbar-chip"><kbd>40–49</kbd> نطاق التعثر</span>
+      <span class="topbar-chip"><kbd>+5</kbd> درجات رأفة</span>
+      <span class="topbar-chip"><kbd>50</kbd> الحد الأقصى</span>
+    </div>
+
+    <div class="topbar-end">
+      <span class="status-pill-local">
+        <span class="status-dot" aria-hidden="true"></span>
+        محلي • يعمل بالمتصفح
+      </span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="تصفية وعرض الطلاب">
+      <nav aria-label="أقسام البيانات">
+        <button type="button" class="sidebar-home-btn is-active" data-filter="all" aria-pressed="true">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>لوحة التحليل</span>
+        </button>
+
+        <div class="sidebar-section-title">التصنيفات</div>
+
+        <ul class="sidebar-list">
+          <li>
+            <button type="button" class="sidebar-filter-btn is-selected" data-filter="all" aria-pressed="true">
+              <span class="cat-icon cat-icon--blue" aria-hidden="true">≡</span>
+              <span class="cat-label">جميع الطلاب</span>
+              <span class="cat-meta">
+                <span class="cat-count" id="nav-count-all">0</span>
+                <span aria-hidden="true">‹</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-filter-btn" data-filter="struggling" aria-pressed="false">
+              <span class="cat-icon cat-icon--amber" aria-hidden="true">!</span>
+              <span class="cat-label">المتعثرون (40–49)</span>
+              <span class="cat-meta">
+                <span class="cat-count" id="nav-count-struggling">0</span>
+                <span aria-hidden="true">‹</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-filter-btn" data-filter="pass" aria-pressed="false">
+              <span class="cat-icon cat-icon--green" aria-hidden="true">✓</span>
+              <span class="cat-label">الناجحون (≥ 50)</span>
+              <span class="cat-meta">
+                <span class="cat-count" id="nav-count-pass">0</span>
+                <span aria-hidden="true">‹</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-filter-btn" data-filter="fail" aria-pressed="false">
+              <span class="cat-icon cat-icon--rose" aria-hidden="true">×</span>
+              <span class="cat-label">أقل من 40</span>
+              <span class="cat-meta">
+                <span class="cat-count" id="nav-count-fail">0</span>
+                <span aria-hidden="true">‹</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-sidebar-cta" id="reset-sample-btn">
+          <span aria-hidden="true">↺</span>
+          <span>استعادة بيانات التدريب</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main id="main-content" tabindex="-1" class="main-content">
+      <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Hero Split Grid -->
+      <section class="hero-grid" aria-labelledby="page-title">
+        <!-- Left/Start Hero Column -->
+        <div class="hero-primary">
+          <div class="eyebrow-row">
+            <span class="eyebrow-text">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              تطبيق عملي • تحليل فوري في المتصفح
+            </span>
+            <span class="eyebrow-pill">سقف التعديل 50 درجة</span>
+          </div>
+
+          <h1 id="page-title" class="hero-title">
+            محلل درجات
+            <span class="hero-highlight">الطلاب المتعثرين.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            أضف أرقام الطلاب ومتوسطات درجاتهم لاستخراج المتعثرين (<strong>40 إلى 49</strong>) وتطبيق منحة الرأفة (<strong>+5 درجات</strong>) مع مراعاة ألا يتجاوز المتوسط النهائي <strong>50</strong>.
+          </p>
+
+          <!-- Mustard-Yellow Neo-Brutalist Form Card -->
+          <section class="yellow-entry-card" aria-labelledby="form-heading">
+            <div class="entry-card-top">
+              <div class="entry-plus-box" aria-hidden="true">+</div>
+              <span class="entry-tag" id="form-heading">نموذج إدخال طالب جديد</span>
+            </div>
+
+            <form id="student-form" aria-labelledby="form-heading" novalidate>
+              <div class="entry-fields-grid">
+                <div class="field field--full">
+                  <label for="student-name">
+                    اسم الطالب <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <span id="name-hint" class="hint">الاسم الكامل للطالب</span>
+                  <input
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    minlength="2"
+                    maxlength="80"
+                    enterkeyhint="next"
+                    autocomplete="name"
+                    placeholder="مثال: عبدالله علي"
+                    required
+                    aria-describedby="name-hint"
+                    data-error="name-error"
+                    aria-invalid="false"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="خطأ">⚠️</span>
+                    <span class="error-text">يرجى إدخال اسم الطالب (حرفان على الأقل).</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="student-id">
+                    رقم الطالب (ID) <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <span id="id-hint" class="hint">رقم صحيح موجب غير مكرر</span>
+                  <input
+                    type="text"
+                    id="student-id"
+                    name="studentId"
+                    inputmode="numeric"
+                    pattern="[1-9][0-9]*"
+                    enterkeyhint="next"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    placeholder="مثال: 5"
+                    required
+                    aria-describedby="id-hint"
+                    data-error="id-error"
+                    aria-invalid="false"
+                  >
+                  <div id="id-error" class="error-msg">
+                    <span role="img" aria-label="خطأ">⚠️</span>
+                    <span class="error-text">يرجى إدخال رقم طالب صحيح.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="student-average">
+                    متوسط الدرجات (Average) <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <span id="average-hint" class="hint">القيمة من 0 إلى 100</span>
+                  <input
+                    type="number"
+                    id="student-average"
+                    name="studentAverage"
+                    min="0"
+                    max="100"
+                    step="any"
+                    inputmode="decimal"
+                    enterkeyhint="done"
+                    placeholder="مثال: 46"
+                    required
+                    aria-describedby="average-hint"
+                    data-error="average-error"
+                    aria-invalid="false"
+                  >
+                  <div id="average-error" class="error-msg">
+                    <span role="img" aria-label="خطأ">⚠️</span>
+                    <span class="error-text">يرجى إدخال متوسط بين 0 و 100.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="entry-actions">
+                <button type="submit" class="btn-dark" id="add-student-btn">
+                  إضافة
+                </button>
+                <button type="button" class="btn-light" id="clear-all-btn">
+                  مسح الكل
+                </button>
+              </div>
+            </form>
+
+            <div class="entry-card-footer">
+              <span class="guard-inline-note">
+                <span class="guard-inline-dot" aria-hidden="true"></span>
+                درع الحماية مفعّل ضد القسمة على صفر
+              </span>
+            </div>
+          </section>
+
+          <!-- 3-Column Minimal Metric Strip -->
+          <div class="metrics-strip" aria-label="إحصائيات سريعة">
+            <div class="metric-item">
+              <span class="metric-label">إجمالي الطلاب</span>
+              <strong class="metric-number" id="total-students-count">0</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">المتعثرون (40–49)</span>
+              <strong class="metric-number" id="struggling-count">0</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">متوسط قبل الرأفة</span>
+              <strong class="metric-number" id="before-average">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/End Pipeline & Final Result Column -->
+        <div class="hero-secondary">
+          <div class="powered-bar">
+            <span class="powered-badge">JS ARRAY PIPELINE</span>
+            <span class="powered-text">filter • map • reduce • guard clause</span>
+          </div>
+
+          <div class="section-micro-label">خطوات المعالجة الحية</div>
+
+          <div class="pipeline-grid">
+            <article class="pipe-card">
+              <span class="pipe-icon pipe-icon--amber" aria-hidden="true">⧩</span>
+              <div class="pipe-body">
+                <h3>1. تصفية المتعثرين</h3>
+                <p><code>filter(40..49)</code> — تم استخراج <strong id="pipe-filter-count">0</strong></p>
+              </div>
+            </article>
+
+            <article class="pipe-card">
+              <span class="pipe-icon pipe-icon--blue" aria-hidden="true">+5</span>
+              <div class="pipe-body">
+                <h3>2. منح الرأفة</h3>
+                <p><code>map(+5, سقف 50)</code> — تطبيق الحد الأقصى</p>
+              </div>
+            </article>
+
+            <article class="pipe-card">
+              <span class="pipe-icon pipe-icon--purple" aria-hidden="true">∑</span>
+              <div class="pipe-body">
+                <h3>3. جمع الدرجات</h3>
+                <p><code>reduce(sum)</code> — المجموع <strong id="pipe-total-sum">0</strong></p>
+              </div>
+            </article>
+
+            <article class="pipe-card pipe-card--dashed" id="guard-card">
+              <span class="pipe-icon pipe-icon--green" aria-hidden="true">🛡</span>
+              <div class="pipe-body">
+                <h3>4. درع الحماية</h3>
+                <p id="guard-status-text"><code>length &gt; 0</code> — آمن</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-micro-label">النتيجة النهائية للقرار</div>
+
+          <!-- Mustard-Yellow Result Banner Card -->
+          <article class="yellow-result-banner" aria-live="polite">
+            <div class="result-banner-badge" aria-hidden="true">
+              <span>50</span>
+              <small>MAX</small>
+            </div>
+            <div class="result-banner-content">
+              <span class="result-banner-eyebrow">المتوسط الجديد بعد إضافة 5 درجات رأفة</span>
+              <div class="result-banner-value-row">
+                <strong class="result-banner-value" id="after-average">0</strong>
+                <span class="result-banner-unit">درجة (الحد الأقصى 50)</span>
+              </div>
+              <p class="result-banner-note" id="after-average-note">
+                يُحسب من متوسط درجات الطلاب المتعثرين بعد التعديل.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Tables -->
+      <section class="tables-section" aria-label="جداول البيانات والنتائج">
+        <div class="section-divider-header">
+          <h2>بيانات الطلاب ونتائج الرأفة</h2>
+          <span class="divider-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="tables-grid">
+          <!-- Table 1: All Students -->
+          <article class="panel-card" aria-labelledby="all-students-heading">
+            <div class="panel-header">
+              <div>
+                <h3 id="all-students-heading">جدول بيانات الطلاب</h3>
+                <p class="panel-subtitle" id="active-filter-label">عرض جميع الطلاب المسجلين في القائمة.</p>
+              </div>
+              <span class="panel-badge" id="all-table-badge">0 طالب</span>
+            </div>
+
+            <div id="all-students-empty" class="empty-dashed-box" hidden>
+              <p>لا يوجد طلاب يطابقون هذا العرض حالياً. أضف طالباً جديداً أو استعد بيانات التدريب.</p>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="all-students-caption" class="table-wrapper" id="all-students-wrapper">
+              <table id="all-students-table" class="data-table">
+                <caption id="all-students-caption" class="visually-hidden">قائمة الطلاب ورقم كل طالب ومتوسط درجاته</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">رقم الطالب (ID)</th>
+                    <th scope="col">اسم الطالب</th>
+                    <th scope="col">متوسط الدرجات (Average)</th>
+                    <th scope="col">الحالة</th>
+                    <th scope="col">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="all-students-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Table 2: Struggling Students & Grace Adjustment -->
+          <article class="panel-card" aria-labelledby="results-heading">
+            <div class="panel-header">
+              <div>
+                <h3 id="results-heading">الطلاب المتعثرون (40 – 49) وتوضيح التعديل</h3>
+                <p class="panel-subtitle">إضافة +5 درجات رأفة مع مراعاة ألا يتجاوز المتوسط النهائي 50.</p>
+              </div>
+              <span class="panel-badge panel-badge--amber" id="struggling-table-badge">0 متعثر</span>
+            </div>
+
+            <div id="struggling-empty" class="empty-dashed-box empty-dashed-box--guard" hidden>
+              <p>
+                <strong>لا يوجد طلاب متعثرون (بين 40 و 49).</strong>
+                درع الحماية (<code>strugglingStudents.length &gt; 0</code>) يمنع القسمة على صفر ويضبط المتوسط النهائي على <strong>0</strong>.
+              </p>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="struggling-caption" class="table-wrapper" id="struggling-wrapper">
+              <table id="struggling-students-table" class="data-table">
+                <caption id="struggling-caption" class="visually-hidden">الطلاب المتعثرون والمتوسط الجديد بعد الرأفة بحد أقصى 50</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">رقم الطالب (ID)</th>
+                    <th scope="col">اسم الطالب</th>
+                    <th scope="col">المتوسط قبل الرأفة</th>
+                    <th scope="col">درجات الرأفة</th>
+                    <th scope="col">المتوسط الجديد (≤ 50)</th>
+                  </tr>
+                </thead>
+                <tbody id="struggling-students-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="page-footer">
+    <span>محلل درجات الطلاب المتعثرين</span>
+    <span class="footer-credit">إعداد: عبدالله علي</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
